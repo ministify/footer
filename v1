@@ -1,0 +1,311 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  /* Accordion Transition */
+  .content-panel {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, margin 0.3s ease;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+  .content-panel.open {
+    max-height: 400px;
+    opacity: 1;
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Chevron Rotation */
+  .chevron-icon {
+    transition: transform 0.2s ease;
+  }
+  .group.active .chevron-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Link Styling */
+  .nav-btn {
+    text-align: left;
+    transition: color 0.2s;
+  }
+  .nav-btn:hover {
+    color: #0f766e; /* Teal-700 */
+  }
+
+  /* Visibility Overrides */
+  .text-dark { color: #0f172a !important; } /* Slate-900 */
+  .text-mid { color: #334155 !important; }  /* Slate-700 */
+  .text-light { color: #64748b !important; } /* Slate-500 */
+  .text-xs-custom { font-size: 11px !important; line-height: 1.4 !important; }
+  
+  /* Section Title Styling */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem; /* text-xs */
+    line-height: 1rem;
+    font-weight: 800; /* font-extrabold */
+    text-transform: uppercase;
+    letter-spacing: 0.05em; /* tracking-wider */
+    color: #1e293b; /* slate-800 */
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ccfbf1; /* teal-100 */
+    width: 100%;
+  }
+  
+  .section-title i {
+    color: #0d9488; /* teal-600 */
+    width: 1rem;
+    height: 1rem;
+  }
+   
+  /* Mobile Grid Tweaks */
+  @media (max-width: 640px) {
+    .mobile-tight-gap { gap: 1.5rem; } 
+  }
+</style>
+
+<footer class="font-sans border-t border-slate-300 pt-12 pb-8 relative z-40" style="background-color: #f8fafc; color: #334155;">
+   
+  <div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: linear-gradient(#0d9488 1px, transparent 1px), linear-gradient(90deg, #0d9488 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+  <div class="container mx-auto px-4 md:px-6 max-w-7xl relative z-10">
+    
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 lg:gap-8 mb-12 items-start mobile-tight-gap">
+      
+      <div class="space-y-4 col-span-1"> 
+        <h4 class="font-extrabold text-lg flex items-center gap-2 text-dark mb-1">
+          <div class="p-1.5 bg-teal-100 rounded-lg text-teal-800 shadow-sm border border-teal-200">
+            <i data-lucide="cross" class="w-5 h-5"></i>
+          </div>
+          Ministify
+        </h4>
+        <p class="text-xs leading-relaxed font-medium text-mid pr-2">
+          Digital tools for the modern ministry. Cloud-accessible, privacy-focused.
+        </p>
+        
+        <div class="flex gap-2 pt-2">
+          <a href="https://youtube.com/@ministify" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-300 transition-all hover:border-teal-600 hover:shadow-md text-light" title="YouTube">
+            <svg class="w-4 h-4 fill-current hover:text-teal-700" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/ministify" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-300 transition-all hover:border-teal-600 hover:shadow-md text-light" title="Facebook">
+            <svg class="w-4 h-4 fill-current hover:text-teal-700" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036c-2.148 0-2.797 1.603-2.797 2.87v1.12h5.306l-1.005 3.67h-4.301v7.956k-3.017 0Z"/></svg>
+          </a>
+          <a href="#" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-300 transition-all hover:border-teal-600 hover:shadow-md text-light" title="TikTok">
+            <svg class="w-4 h-4 fill-current hover:text-teal-700" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.49-3.35-3.98-5.6-2.2-1.67-1.69-4.71.6-6.49 1.1-1.08 2.62-1.73 4.17-1.64v4.07c-2.35.34-3.46 3.19-1.95 5.12 1.19 1.57 3.73 2.01 5.38.74 1.35-1.04 2.12-2.7 2.08-4.41.02-4.47.02-8.94.01-13.41z"/></svg>
+          </a>
+          <a href="#" class="flex items-center justify-center w-8 h-8 rounded-full bg-white border border-slate-300 transition-all hover:border-teal-600 hover:shadow-md text-light" title="X">
+            <svg class="w-3.5 h-3.5 fill-current hover:text-teal-700" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-span-1">
+        <h4 class="section-title">
+          <i data-lucide="scale"></i> Legal
+        </h4>
+        <ul class="space-y-3 text-sm font-bold text-mid">
+           
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Privacy</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Local-First. Data stored in IndexedDB.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Terms</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              For edification and ministry use only.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Ownership</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              You own 100% of your local data.
+            </div>
+          </li>
+           
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Cookies</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Anonymous analytics only. No tracking.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-span-1">
+        <h4 class="section-title">
+          <i data-lucide="life-buoy"></i> Support
+        </h4>
+        <ul class="space-y-3 text-sm font-bold text-mid">
+           
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Contact</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Email: <a href="mailto:pastor@ministify.com" class="text-teal-700 underline">ministify@gmail.com</a>
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Bugs</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Report issues with screenshots please.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Donate</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Support our cause via PayPal.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Roadmap</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Online Biblical Course using Payhip LMS.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-span-1">
+        <h4 class="section-title">
+          <i data-lucide="book-open"></i> The Faith
+        </h4>
+        <ul class="space-y-3 text-sm font-bold text-mid">
+           
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Statement</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              One God, One Book - The KJB.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start text-teal-700">
+              <span class="mr-1">Gospel</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-teal-700 shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Jesus died, burried, & rose again.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Partners</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Baptist churches & other Evangelicals.
+            </div>
+          </li>
+
+          <li class="group">
+            <button onclick="toggleItem(this)" class="nav-btn w-full flex justify-between items-start">
+              <span class="mr-1">Distinctives</span>
+              <i data-lucide="chevron-down" class="chevron-icon w-3 h-3 mt-1 text-light shrink-0"></i>
+            </button>
+            <div class="content-panel text-xs-custom text-light">
+              Biblical Authority, Soul Liberty, Two Offices.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-slate-300 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-semibold text-light">
+      <div class="text-center md:text-left">
+        &copy; 2025 Ministify. <span class="font-bold text-teal-700">Soli Deo Gloria.</span>
+      </div>
+
+      <div class="relative group w-full md:w-auto">
+        <button onclick="toggleItem(this)" class="w-full md:w-auto flex items-center justify-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-300 shadow-sm hover:border-teal-500 hover:shadow-md transition-all">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+          </span>
+          <span class="font-mono uppercase tracking-wide text-[10px] font-bold text-mid">Systems Operational</span>
+          <i data-lucide="chevron-up" class="chevron-icon w-3 h-3 text-light"></i>
+        </button>
+        
+        <div class="content-panel absolute bottom-full left-0 md:left-auto md:right-0 w-full md:w-64 mb-2 bg-white rounded-xl shadow-xl border border-slate-200 p-4 text-xs z-50">
+           <div class="space-y-2">
+             <div class="flex justify-between border-b border-slate-100 pb-2">
+               <span class="text-mid">Content Delivery</span>
+               <span class="text-teal-700 font-bold">● OPTIMIZED</span>
+             </div>
+             <div class="flex justify-between border-b border-slate-100 pb-2">
+               <span class="text-mid">Data Storage</span>
+               <span class="text-teal-700 font-bold">● LOCAL</span>
+             </div>
+             <div class="flex justify-between">
+               <span class="text-mid">Privacy Shield</span>
+               <span class="text-teal-700 font-bold">● ACTIVE</span>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  function toggleItem(btn) {
+    const group = btn.closest('.group'); 
+    const panel = group.querySelector('.content-panel');
+    
+    if (group.classList.contains('active')) {
+      group.classList.remove('active');
+      panel.classList.remove('open');
+    } else {
+      // Auto-close siblings in the same UL for cleaner UX
+      const parentUl = btn.closest('ul');
+      if (parentUl) {
+        parentUl.querySelectorAll('.group.active').forEach(el => {
+          el.classList.remove('active');
+          el.querySelector('.content-panel').classList.remove('open');
+        });
+      }
+      group.classList.add('active');
+      panel.classList.add('open');
+    }
+  }
+</script>
